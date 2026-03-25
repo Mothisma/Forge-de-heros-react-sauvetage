@@ -60,75 +60,86 @@ function CharacterList({onSelectCharacter}) {
 	if (error) return <p style={{ color: "red" }}>{error}</p>;
 
     return (
-    <div>
-			<div>
-				<input
-					type="text"
-					name="name"
-					placeholder="Filtrer par nom..."
-					value={filters.name}
-					onChange={handleFilterChange}
-				/>
-				<select
-					name="race"
-					value={filters.race}
-					onChange={handleFilterChange}
-				>
-					<option value="">Toutes les races</option>
-					{races.map((race) => (
-						<option key={race.id} value={race.id}>
-							{race.name}
-						</option>
-					))}
-				</select>
-				<select
-					name="class"
-					value={filters.class}
-					onChange={handleFilterChange}
-				>
-					<option value="">Toutes les classes</option>
-					{classes.map((c) => (
-						<option key={c.id} value={c.id}>
-							{c.name}
-						</option>
-					))}
-				</select>
-			</div>
-			<div>
-				<label>Trier par :</label>
-				<select
-					onChange={handleSortChange}
-					value={sort.by}
-				>
-					<option value="name">Nom</option>
-					<option value="level">Niveau</option>
-				</select>
-				<button
-					onClick={() =>
-						setSort((prev) => ({
-							...prev,
-							order: prev.order === "asc" ? "desc" : "asc",
-						}))
-					}
-				>
-					{sort.order === "asc" ? "Croissant ↓" : "Décroissant ↑"}
-				</button>
-			</div>
-			{filteredCharacters.length > 0 ? (
-				<div className="character-list">
-					{filteredCharacters.map((char) => (
-						<CharacterCard
-							key={char.id}
-							character={char}
-							onSelect={onSelectCharacter}
-						/>
-					))}
-				</div>
-			) : (
-				<p>Aucun personnage ne correspond à votre recherche.</p>
-			)}
-		</div>
-	);
+        <div>
+            <div className="filters-section">
+                <h3>Filtrer les personnages</h3>
+                <div className="filters-group">
+                    <div className="form-group">
+                        <input
+                            type="text"
+                            name="name"
+                            placeholder="Filtrer par nom..."
+                            value={filters.name}
+                            onChange={handleFilterChange}
+                        />
+                    </div>
+                    <div className="form-group">
+                        <select
+                            name="race"
+                            value={filters.race}
+                            onChange={handleFilterChange}
+                        >
+                            <option value="">Toutes les races</option>
+                            {races.map((race) => (
+                                <option key={race.id} value={race.id}>
+                                    {race.name}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+                    <div className="form-group">
+                        <select
+                            name="class"
+                            value={filters.class}
+                            onChange={handleFilterChange}
+                        >
+                            <option value="">Toutes les classes</option>
+                            {classes.map((c) => (
+                                <option key={c.id} value={c.id}>
+                                    {c.name}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+                </div>
+                
+                <div className="sort-group">
+                    <label>Trier par :</label>
+                    <select
+                        onChange={handleSortChange}
+                        value={sort.by}
+                    >
+                        <option value="name">Nom</option>
+                        <option value="level">Niveau</option>
+                    </select>
+                    <button
+                        onClick={() =>
+                            setSort((prev) => ({
+                                ...prev,
+                                order: prev.order === "asc" ? "desc" : "asc",
+                            }))
+                        }
+                    >
+                        {sort.order === "asc" ? "Croissant ↓" : "Décroissant ↑"}
+                    </button>
+                </div>
+            </div>
+
+            {filteredCharacters.length > 0 ? (
+                <div className="character-list">
+                    {filteredCharacters.map((char) => (
+                        <CharacterCard
+                            key={char.id}
+                            character={char}
+                            onSelect={onSelectCharacter}
+                        />
+                    ))}
+                </div>
+            ) : (
+                <p className="text-center mt-4">Aucun personnage ne correspond à votre recherche.</p>
+            )}
+        </div>
+    );
 }
 
 export default CharacterList;
